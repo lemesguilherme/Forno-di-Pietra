@@ -13,12 +13,7 @@ Todos os dados exibidos (cardápio, depoimentos, endereço e contatos) são demo
 
 ## Preview
 
-<!--
-Adicione capturas de tela da página em execução (desktop e mobile):
-
-![Preview Desktop](./caminho/para/preview-desktop.png)
-![Preview Mobile](./caminho/para/preview-mobile.png)
--->
+![Preview da Forno di Pietra](public/preview.png)
 
 ## Seções e Funcionalidades
 
@@ -55,7 +50,8 @@ Adicione capturas de tela da página em execução (desktop e mobile):
 ├── package.json
 ├── tsconfig.json
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── preview.png
 ├── midia-Forno-di-Pietra/        # 18 fotos locais otimizadas no build pelo Astro
 └── src/
     ├── layouts/
