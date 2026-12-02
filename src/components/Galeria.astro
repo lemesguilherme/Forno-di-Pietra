@@ -1,0 +1,172 @@
+---
+import { Picture } from 'astro:assets';
+import margherita from '../../midia-Forno-di-Pietra/galeria-1-margherita.jpg';
+import diavola from '../../midia-Forno-di-Pietra/galeria-2-diavola.jpg';
+import forno from '../../midia-Forno-di-Pietra/galeria-3-forno.jpg';
+import borda from '../../midia-Forno-di-Pietra/galeria-4-borda.jpg';
+import salao from '../../midia-Forno-di-Pietra/galeria-5-salao.jpg';
+import mesa from '../../midia-Forno-di-Pietra/galeria-6-mesa.jpg';
+
+// Fotos 4:3 (2400×1792), recortadas pela moldura 4:3 do card
+const fotos = [
+  { src: margherita, rotulo: 'Margherita', alt: 'Pizza margherita vista de cima, com manjericão fresco, sobre mesa de madeira rústica' },
+  { src: diavola, rotulo: 'Diavola', alt: 'Pizza diavola com salame picante, já fatiada, ao lado de uma taça de vinho tinto' },
+  { src: forno, rotulo: 'Forno a lenha', alt: 'Forno de tijolos aceso, com a lenha em chamas e uma pizza assando lá dentro' },
+  { src: borda, rotulo: 'Borda napolitana', alt: 'Close da borda alta e estufada da pizza, com as manchinhas tostadas do forno a lenha' },
+  { src: salao, rotulo: 'Salão', alt: 'Salão da pizzaria com paredes de tijolo, mesas de madeira ocupadas e o forno ao fundo' },
+  { src: mesa, rotulo: 'À mesa', alt: 'Amigos à mesa dividindo pizza e vinho tinto à luz de vela' },
+];
+---
+
+<section class="galeria" id="galeria" aria-labelledby="galeria-titulo">
+  <div class="galeria-inner">
+    <header class="galeria-cabecalho" data-reveal>
+      <h2 class="galeria-titulo" id="galeria-titulo">Da nossa cozinha</h2>
+      <p class="galeria-apoio">Um pouco do que acontece entre a bancada, o forno e as mesas.</p>
+    </header>
+
+    <ul class="galeria-grid" role="list">
+      {fotos.map((foto, i) => (
+        <li data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms`}>
+          <figure class="foto">
+            <div class="foto-midia">
+              <Picture
+                formats={['avif']}
+                fallbackFormat="webp"
+                src={foto.src}
+                alt={foto.alt}
+                widths={[400, 600, 800]}
+                sizes="(min-width: 1024px) 387px, (min-width: 480px) 50vw, 100vw"
+                loading="lazy"
+                class="foto-img"
+              />
+            </div>
+            <figcaption class="foto-rotulo">{foto.rotulo}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .galeria {
+    padding: 5rem 1rem;
+    background: var(--cor-fundo);
+  }
+
+  .galeria-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .galeria-cabecalho {
+    max-width: 40rem;
+    margin-bottom: 3rem;
+  }
+
+  .galeria-titulo {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  .galeria-apoio {
+    margin: 0;
+    color: var(--cor-texto-apoio);
+    font-size: 1.0625rem;
+  }
+
+  .galeria-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Moldura: proporção fixa 4:3, recorta o zoom do fundo */
+  .foto {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid rgba(232, 163, 61, 0.12);
+    border-radius: 12px;
+    background: var(--cor-fundo-alt);
+    box-shadow: 0 12px 30px -20px rgba(232, 163, 61, 0.3);
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  /* Foto real ocupando a moldura; o zoom do hover age aqui */
+  .foto-midia {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+
+  /* Classe direto na <img> gerada pelo <Picture>: preenche a moldura 4:3 sem esticar */
+  .foto-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* Legenda sobre degradê escuro só na base: firme na altura do texto, some para cima */
+  .foto-rotulo {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 2.5rem 1.25rem 1rem;
+    background: linear-gradient(
+      to top,
+      rgba(26, 18, 11, 0.9) 0%,
+      rgba(26, 18, 11, 0.8) 45%,
+      transparent 100%
+    );
+    color: var(--cor-creme);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .foto:hover {
+    border-color: rgba(232, 163, 61, 0.4);
+    box-shadow: 0 18px 40px -18px rgba(232, 163, 61, 0.5);
+  }
+
+  .foto:hover .foto-midia {
+    transform: scale(1.05);
+  }
+
+  @media (min-width: 480px) {
+    .galeria-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .galeria {
+      padding: 6.5rem 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .galeria-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .foto,
+    .foto-midia {
+      transition: none;
+    }
+
+    .foto:hover .foto-midia {
+      transform: none;
+    }
+  }
+</style>

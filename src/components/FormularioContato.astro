@@ -1,0 +1,281 @@
+<section class="contato" id="contato" aria-labelledby="contato-titulo">
+  <div class="contato-inner">
+    <div class="contato-texto" data-reveal>
+      <p class="contato-rotulo">Reservas e eventos</p>
+      <h2 class="contato-titulo" id="contato-titulo">Fale com a gente</h2>
+      <p class="contato-apoio">
+        Aniversário, confraternização ou só uma dúvida? Deixe uma mensagem e a gente
+        retorna pelo telefone.
+      </p>
+    </div>
+
+    <div class="form-card" data-reveal style="--reveal-delay: 120ms">
+      <!-- Front apenas: integrar com backend/e-mail depois -->
+      <!-- Sem JS, o navegador valida os campos obrigatórios sozinho (atributo required). -->
+      <form class="form" method="post" action="#contato" data-form>
+        <div class="campo">
+          <label for="form-nome">Nome <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input id="form-nome" name="nome" type="text" autocomplete="name" required aria-required="true" aria-describedby="erro-nome" />
+          <p class="campo-erro" id="erro-nome" hidden></p>
+        </div>
+
+        <div class="campo">
+          <label for="form-telefone">Telefone <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <input id="form-telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required aria-required="true" aria-describedby="erro-telefone" />
+          <p class="campo-erro" id="erro-telefone" hidden></p>
+        </div>
+
+        <div class="campo">
+          <label for="form-mensagem">Mensagem <span class="obrigatorio" aria-hidden="true">*</span></label>
+          <textarea id="form-mensagem" name="mensagem" rows="5" required aria-required="true" aria-describedby="erro-mensagem"></textarea>
+          <p class="campo-erro" id="erro-mensagem" hidden></p>
+        </div>
+
+        <p class="form-obs">* Campos obrigatórios</p>
+
+        <button class="btn btn-primario form-enviar" type="submit">Enviar mensagem</button>
+
+        <div class="form-status" role="status" aria-live="polite" data-status></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contato {
+    padding: 5rem 1rem;
+    background: var(--cor-fundo-alt);
+    border-top: 1px solid rgba(232, 163, 61, 0.08);
+  }
+
+  .contato-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .contato-rotulo {
+    margin: 0 0 0.75rem;
+    color: var(--cor-destaque);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .contato-titulo {
+    margin: 0 0 1rem;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  .contato-apoio {
+    max-width: 30rem;
+    margin: 0;
+    color: var(--cor-texto-apoio);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .form-card {
+    padding: 1.5rem;
+    border: 1px solid rgba(232, 163, 61, 0.12);
+    border-radius: 14px;
+    background: var(--cor-fundo);
+    box-shadow: 0 16px 40px -24px rgba(232, 163, 61, 0.35);
+  }
+
+  .form {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .campo {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .campo label {
+    font-weight: 500;
+  }
+
+  .obrigatorio {
+    color: var(--cor-destaque);
+  }
+
+  .campo input,
+  .campo textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid rgba(110, 92, 70, 0.45);
+    border-radius: 10px;
+    background: var(--cor-fundo-alt);
+    color: var(--cor-texto);
+    font: inherit;
+    font-size: 1rem; /* 16px evita o zoom automático no iPhone */
+    transition: border-color 0.2s ease;
+  }
+
+  .campo textarea {
+    resize: vertical;
+    min-height: 8rem;
+  }
+
+  .campo input::placeholder {
+    color: rgba(110, 92, 70, 0.8);
+  }
+
+  .campo input:hover,
+  .campo textarea:hover {
+    border-color: rgba(110, 92, 70, 0.75);
+  }
+
+  .campo input:focus-visible,
+  .campo textarea:focus-visible {
+    border-color: var(--cor-brasa);
+  }
+
+  .campo [aria-invalid='true'] {
+    border-color: var(--cor-tomate);
+  }
+
+  /* Erro: texto creme com marcador tomate (texto tomate não passaria contraste) */
+  .campo-erro {
+    margin: 0;
+    padding-left: 0.6rem;
+    border-left: 3px solid var(--cor-tomate);
+    color: var(--cor-texto);
+    font-size: 0.875rem;
+  }
+
+  .form-obs {
+    margin: -0.25rem 0 0;
+    color: var(--cor-texto-apoio);
+    font-size: 0.875rem;
+  }
+
+  .form-enviar {
+    width: 100%;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .form-status:empty {
+    display: none;
+  }
+
+  .form-status {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    font-weight: 500;
+  }
+
+  .form-status.erro {
+    border: 1px solid rgba(214, 72, 43, 0.7);
+    background: rgba(214, 72, 43, 0.1);
+    color: var(--cor-texto);
+  }
+
+  .form-status.sucesso {
+    border: 1px solid rgba(232, 163, 61, 0.6);
+    background: rgba(232, 163, 61, 0.1);
+    color: var(--cor-texto);
+  }
+
+  .form-status.sucesso::before {
+    content: '✓ ';
+    color: var(--cor-destaque);
+    font-weight: 700;
+  }
+
+  @media (min-width: 768px) {
+    .contato {
+      padding: 6.5rem 1.5rem;
+    }
+
+    .form-card {
+      padding: 2rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .contato-inner {
+      grid-template-columns: 5fr 6fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contato-texto {
+      padding-top: 1rem;
+    }
+
+    .form-enviar {
+      width: auto;
+      justify-self: start;
+    }
+  }
+</style>
+
+<script>
+  // Validação só no navegador. Nada é enviado.
+  const form = document.querySelector('[data-form]');
+
+  if (form) {
+    form.setAttribute('novalidate', ''); // com JS, usamos as mensagens abaixo
+    const status = form.querySelector('[data-status]');
+
+    const regras = {
+      nome: (v) => v.trim().length >= 2 || 'Informe seu nome.',
+      telefone: (v) => v.replace(/\D/g, '').length >= 10 || 'Informe um telefone com DDD.',
+      mensagem: (v) => v.trim().length >= 5 || 'Escreva sua mensagem.',
+    };
+
+    const limparErro = (campo) => {
+      const erro = document.getElementById(`erro-${campo.name}`);
+      campo.removeAttribute('aria-invalid');
+      erro.textContent = '';
+      erro.hidden = true;
+    };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let primeiroInvalido = null;
+
+      for (const nome of Object.keys(regras)) {
+        const campo = form.elements[nome];
+        const resultado = regras[nome](campo.value);
+        if (resultado === true) {
+          limparErro(campo);
+        } else {
+          const erro = document.getElementById(`erro-${nome}`);
+          campo.setAttribute('aria-invalid', 'true');
+          erro.textContent = resultado;
+          erro.hidden = false;
+          primeiroInvalido ??= campo;
+        }
+      }
+
+      if (primeiroInvalido) {
+        status.className = 'form-status erro';
+        status.textContent = 'Confira os campos destacados.';
+        primeiroInvalido.focus();
+        return;
+      }
+
+      form.reset();
+      status.className = 'form-status sucesso';
+      status.textContent = 'Recebemos! Retornamos em breve.';
+    });
+
+    // Some com o erro assim que a pessoa corrige o campo
+    form.addEventListener('input', (e) => {
+      if (e.target.getAttribute('aria-invalid') === 'true') {
+        const resultado = regras[e.target.name]?.(e.target.value);
+        if (resultado === true) limparErro(e.target);
+      }
+    });
+  }
+</script>

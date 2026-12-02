@@ -1,0 +1,231 @@
+---
+import { Picture } from 'astro:assets';
+import fotoMassa from '../../midia-Forno-di-Pietra/historia-massa.jpg';
+
+// Ícones: traço em currentColor, viewBox 24x24
+const diferenciais = [
+  {
+    titulo: 'Forno a lenha',
+    texto: 'Assada a 450°C sobre tijolos, com a casca levemente defumada.',
+    icone: '<path d="M3 20.5h18"/><path d="M5 20.5v-6.5a7 7 0 0 1 14 0v6.5"/><path d="M12 18c-1.3 0-2.2-.9-2.2-2 0-1.4 1.1-2 1.6-3.2 1 .7 2.8 1.8 2.8 3.2 0 1.1-.9 2-2.2 2z"/>',
+  },
+  {
+    titulo: 'Massa de 48h',
+    texto: 'Fermentação natural longa: massa leve e de fácil digestão.',
+    icone: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  },
+  {
+    titulo: 'Ingredientes italianos',
+    texto: 'Tomate San Marzano, muçarela de búfala e farinha tipo 00.',
+    icone: '<path d="M12 8.5c-4.4 0-8 2.8-8 6.3S7.6 21 12 21s8-2.7 8-6.2-3.6-6.3-8-6.3z"/><path d="M12 8.5V5"/><path d="M12 7c-1.2-1.6-3.2-2-4.6-1.4M12 7c1.2-1.6 3.2-2 4.6-1.4"/>',
+  },
+  {
+    titulo: 'Feita na hora',
+    texto: 'Cada pizza é aberta e assada no momento do pedido, nunca pré‑pronta.', // hífen que não quebra linha (U+2011)
+    icone: '<path d="M12 21.5 3.2 6.2a17.5 17.5 0 0 1 17.6 0z"/><path d="M4.8 9a14.5 14.5 0 0 1 14.4 0"/><circle cx="10" cy="12.5" r="1.2"/><circle cx="13.6" cy="15" r="1.2"/>',
+  },
+];
+---
+
+<section class="historia" id="historia" aria-labelledby="historia-titulo">
+  <div class="historia-inner">
+    <!-- Faixa larga no topo: mãos e massa no centro, bancada dos dois lados -->
+    <div class="historia-foto" data-reveal>
+      <Picture
+        formats={['avif']}
+        fallbackFormat="webp"
+        src={fotoMassa}
+        alt="Mãos de pizzaiolo abrindo a massa de pizza napolitana numa bancada enfarinhada"
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 1248px) 1200px, (min-width: 768px) calc(100vw - 3rem), calc(100vw - 2rem)"
+        loading="lazy"
+        class="historia-foto-img"
+      />
+    </div>
+
+    <div class="historia-texto" data-reveal>
+      <p class="historia-rotulo">Nossa história</p>
+      <h2 class="historia-titulo" id="historia-titulo">Nascida de um forno a lenha</h2>
+      <p>
+        Tudo começou numa viagem a Nápoles, quando a família Ferraro provou uma margherita
+        num balcão de bairro e voltou para casa sem conseguir esquecer. Foram anos testando
+        fermentações na cozinha de casa até a massa ficar leve do jeito certo.
+      </p>
+      <p>
+        Em 2016 abrimos as portas com um forno de tijolos refratários trazido da Itália,
+        montado peça por peça. A receita continua a mesma: fermentação natural, poucos
+        ingredientes bem escolhidos e alguém de olho em cada pizza até ela sair do fogo.
+      </p>
+    </div>
+
+    <ul class="diferenciais" role="list" aria-label="Nossos diferenciais">
+      {diferenciais.map((item, i) => (
+        <li data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+          <div class="diferencial">
+            <span class="diferencial-icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><Fragment set:html={item.icone} /></svg>
+            </span>
+            <h3 class="diferencial-titulo">{item.titulo}</h3>
+            <p class="diferencial-texto">{item.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .historia {
+    padding: 5rem 1rem;
+    background: var(--cor-fundo-alt);
+    border-top: 1px solid rgba(232, 163, 61, 0.08);
+  }
+
+  .historia-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    gap: 3rem;
+  }
+
+  /* Foto: faixa de largura total, acima de texto e diferenciais */
+  .historia-foto {
+    grid-column: 1 / -1;
+    aspect-ratio: 3 / 2; /* celular: quase a foto inteira */
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--cor-bege);
+    box-shadow: 0 22px 44px -28px rgba(178, 106, 23, 0.45);
+  }
+
+  /* Classe direto na <img> do <Picture>: ocupa a moldura, nunca o tamanho natural */
+  .historia-foto-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 62%; /* mantém mãos e massa no centro do recorte */
+  }
+
+  /* Bloco de história */
+  .historia-rotulo {
+    margin: 0 0 0.75rem;
+    color: var(--cor-destaque);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .historia-titulo {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.25rem);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .historia-texto p:not(.historia-rotulo) {
+    max-width: 34rem;
+    margin: 0 0 1.1rem;
+    color: var(--cor-texto-apoio);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  /* Grade de diferenciais */
+  .diferenciais {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .diferenciais > li {
+    display: flex;
+  }
+
+  .diferencial {
+    flex: 1;
+    padding: 1.5rem;
+    border: 1px solid rgba(232, 163, 61, 0.1);
+    border-radius: 12px;
+    background: var(--cor-fundo);
+    box-shadow: 0 12px 30px -20px rgba(232, 163, 61, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .diferencial:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232, 163, 61, 0.35);
+    box-shadow: 0 18px 36px -18px rgba(232, 163, 61, 0.45);
+  }
+
+  .diferencial-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.1rem;
+    border: 1px solid rgba(232, 163, 61, 0.3);
+    border-radius: 10px;
+    background: rgba(232, 163, 61, 0.08);
+    color: var(--cor-destaque);
+  }
+
+  .diferencial-titulo {
+    margin: 0 0 0.4rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .diferencial-texto {
+    margin: 0;
+    color: var(--cor-texto-apoio);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  /* 2x2 a partir de telas médias */
+  @media (min-width: 560px) {
+    .diferenciais {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .historia {
+      padding: 6.5rem 1.5rem;
+    }
+
+    /* Tablet em diante: faixa panorâmica */
+    .historia-foto {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  /* Desktop: história à esquerda, diferenciais 2x2 à direita */
+  @media (min-width: 1024px) {
+    .historia-inner {
+      grid-template-columns: 5fr 7fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .diferenciais {
+      gap: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .diferencial {
+      transition: none;
+    }
+
+    .diferencial:hover {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,209 @@
+---
+const links = [
+  { href: '#cardapio', label: 'Cardápio' },
+  { href: '#historia', label: 'Nossa história' },
+  { href: '#galeria', label: 'Galeria' },
+  { href: '#depoimentos', label: 'Depoimentos' },
+  { href: '#localizacao', label: 'Localização' },
+  { href: '#contato', label: 'Contato' },
+];
+---
+
+<footer class="rodape tema-escuro">
+  <div class="rodape-inner">
+    <div class="rodape-marca">
+      <a class="marca" href="#">
+        <svg class="marca-icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.5c.6 3.6 5 5.6 5 10.3a5 5 0 0 1-10 0c0-2.4 1.3-3.9 2.5-5.2.2 1.8 1 2.9 2.1 3.4-.3-3.3-.4-6 .4-8.5z" />
+          <path d="M4.5 21.5h15" />
+        </svg>
+        <span class="marca-nome">Forno di Pietra</span>
+      </a>
+      <p class="rodape-frase">Pizza napolitana de fermentação natural, assada no forno a lenha.</p>
+    </div>
+
+    <div class="rodape-coluna">
+      <h2 class="rodape-titulo">Visite</h2>
+      <!-- TROCAR: endereço real -->
+      <address class="rodape-texto">Rua das Oliveiras, 210<br />Jardim Itália — São Paulo/SP</address>
+      <!-- TROCAR: telefone real -->
+      <p class="rodape-texto"><a class="rodape-link" href="tel:+551140028922">(11) 4002-8922</a></p>
+      <p class="rodape-texto">Ter a Dom, a partir das 18h<br />Segunda: fechado</p>
+    </div>
+
+    <nav class="rodape-coluna" aria-label="Rodapé">
+      <h2 class="rodape-titulo">Navegue</h2>
+      <ul class="rodape-lista" role="list">
+        {links.map((link) => (
+          <li><a class="rodape-link" href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="rodape-coluna">
+      <h2 class="rodape-titulo">Siga</h2>
+      <div class="redes">
+        <!-- TROCAR: link real do Instagram -->
+        <a class="rede" href="#" aria-label="Instagram do Forno di Pietra">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.3" cy="6.7" r="0.9" fill="currentColor" stroke="none" /></svg>
+        </a>
+        <!-- TROCAR: link real do Facebook -->
+        <a class="rede" href="#" aria-label="Facebook do Forno di Pietra">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="rodape-base">
+    <p>© 2026 Forno di Pietra</p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    /* espaço extra embaixo para o botão flutuante do WhatsApp não cobrir a última linha */
+    padding: 4rem 1rem 6.5rem;
+    background: var(--cor-carvao-profundo); /* acento escuro explícito */
+    border-top: 1px solid rgba(232, 163, 61, 0.12);
+  }
+
+  .rodape-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: var(--cor-texto);
+    text-decoration: none;
+  }
+
+  .marca-icone {
+    color: var(--cor-destaque);
+  }
+
+  .marca-nome {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .rodape-frase {
+    max-width: 18rem;
+    margin: 0.75rem 0 0;
+    color: var(--cor-texto-apoio);
+    font-size: 0.9375rem;
+  }
+
+  .rodape-titulo {
+    margin: 0 0 1rem;
+    font-family: var(--fonte-corpo);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cor-destaque);
+  }
+
+  .rodape-texto {
+    margin: 0 0 0.75rem;
+    color: var(--cor-texto-apoio);
+    font-size: 0.9375rem;
+    font-style: normal;
+    line-height: 1.6;
+  }
+
+  .rodape-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 1.5rem;
+  }
+
+  .rodape-lista .rodape-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .rodape-link {
+    color: var(--cor-texto);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .rodape-link:hover {
+    color: var(--cor-destaque);
+  }
+
+  .redes {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .rede {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(232, 163, 61, 0.3);
+    border-radius: 10px;
+    color: var(--cor-texto);
+    transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .rede:hover {
+    color: var(--cor-destaque);
+    border-color: var(--cor-brasa);
+    box-shadow: 0 6px 18px -8px rgba(232, 163, 61, 0.6);
+  }
+
+  .rodape-base {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(244, 233, 216, 0.08);
+  }
+
+  .rodape-base p {
+    max-width: calc(100% - 6rem); /* não passa por baixo do botão flutuante */
+    margin: 0;
+    color: var(--cor-texto-apoio);
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 640px) {
+    .rodape-inner {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .rodape {
+      padding: 5rem 1.5rem 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .rodape-inner {
+      grid-template-columns: 1.4fr 1fr 1fr 0.7fr;
+      gap: 3rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rodape-link,
+    .rede {
+      transition: none;
+    }
+  }
+</style>

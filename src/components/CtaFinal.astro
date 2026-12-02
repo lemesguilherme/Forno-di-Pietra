@@ -1,0 +1,64 @@
+<section class="cta-final tema-escuro" aria-labelledby="cta-final-titulo">
+  <div class="cta-final-inner" data-reveal>
+    <h2 class="cta-final-titulo" id="cta-final-titulo">
+      Bateu a fome?
+      <span class="cta-final-destaque">A gente assa pra você.</span>
+    </h2>
+    <p class="cta-final-apoio">Chame no WhatsApp: em poucos minutos sua pizza entra no forno.</p>
+    <!-- TROCAR: número real de WhatsApp -->
+    <a class="btn btn-primario cta-final-botao" href="https://wa.me/5599999999999" target="_blank" rel="noopener">
+      Pedir no WhatsApp
+    </a>
+  </div>
+</section>
+
+<style>
+  .cta-final {
+    position: relative;
+    overflow: hidden;
+    padding: 5.5rem 1rem;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 70% 90% at 50% 120%, rgba(214, 72, 43, 0.45), transparent 70%),
+      radial-gradient(ellipse 50% 70% at 50% 110%, rgba(232, 163, 61, 0.35), transparent 70%),
+      linear-gradient(180deg, #1a120b 0%, #241a10 100%);
+    border-top: 1px solid rgba(232, 163, 61, 0.12);
+  }
+
+  .cta-final-inner {
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+
+  .cta-final-titulo {
+    margin: 0 0 1rem;
+    font-size: clamp(2.25rem, 1.3rem + 4vw, 4rem);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .cta-final-destaque {
+    display: block;
+    color: var(--cor-destaque);
+  }
+
+  .cta-final-apoio {
+    margin: 0 auto 2.25rem;
+    max-width: 30rem;
+    color: var(--cor-texto-apoio);
+    font-size: 1.0625rem;
+  }
+
+  .cta-final-botao {
+    width: 100%;
+    max-width: 22rem;
+    min-height: 60px;
+    font-size: 1.125rem;
+  }
+
+  @media (min-width: 768px) {
+    .cta-final {
+      padding: 7rem 1.5rem;
+    }
+  }
+</style>

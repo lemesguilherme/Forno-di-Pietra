@@ -1,0 +1,261 @@
+---
+const links = [
+  { href: '#cardapio', label: 'Cardápio' },
+  { href: '#galeria', label: 'Galeria' },
+  { href: '#localizacao', label: 'Localização' },
+  { href: '#contato', label: 'Contato' },
+];
+---
+
+<header class="site-header tema-escuro" data-header>
+  <div class="header-inner">
+    <a class="brand" href="#">
+      <svg class="brand-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.5c.6 3.6 5 5.6 5 10.3a5 5 0 0 1-10 0c0-2.4 1.3-3.9 2.5-5.2.2 1.8 1 2.9 2.1 3.4-.3-3.3-.4-6 .4-8.5z" />
+        <path d="M4.5 21.5h15" />
+      </svg>
+      <span class="brand-name">Forno di Pietra</span>
+    </a>
+
+    <nav class="nav" id="menu-principal" aria-label="Principal">
+      <ul class="nav-list">
+        {links.map((link) => (
+          <li><a class="nav-link" href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- TROCAR: número real de WhatsApp -->
+    <a class="btn-pedir" href="https://wa.me/5599999999999" target="_blank" rel="noopener">
+      Pedir agora
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal" data-menu-toggle>
+      <span class="menu-bar" aria-hidden="true"></span>
+      <span class="menu-bar" aria-hidden="true"></span>
+      <span class="menu-bar" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 100;
+    background: rgba(26, 18, 11, 0.82);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow:
+      0 1px 0 rgba(232, 163, 61, 0.14),
+      0 10px 28px -14px rgba(232, 163, 61, 0.3);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    height: var(--altura-header);
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Marca */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    color: var(--cor-texto);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brand-icon {
+    flex-shrink: 0;
+    color: var(--cor-destaque);
+  }
+
+  .brand-name {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: clamp(1rem, 4.4vw, 1.35rem);
+    letter-spacing: -0.01em;
+  }
+
+  /* CTA */
+  .btn-pedir {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border-radius: 10px;
+    background: var(--cor-tomate);
+    color: var(--cor-creme);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-pedir:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px -6px rgba(232, 163, 61, 0.55);
+  }
+
+  /* Botão hambúrguer */
+  .menu-toggle {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--cor-texto);
+    cursor: pointer;
+  }
+
+  .menu-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  .menu-toggle:hover {
+    color: var(--cor-destaque);
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded='true'] .menu-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle[aria-expanded='true'] .menu-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Navegação — mobile: painel que abre abaixo da barra */
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cor-fundo);
+    border-top: 1px solid rgba(232, 163, 61, 0.14);
+    box-shadow: 0 16px 28px -16px rgba(232, 163, 61, 0.3);
+  }
+
+  .site-header.menu-aberto .nav {
+    display: block;
+  }
+
+  .nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1rem 1rem;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 0.5rem;
+    border-radius: 8px;
+    color: var(--cor-texto);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover {
+    color: var(--cor-destaque);
+  }
+
+  /* Desktop: links sempre visíveis, sem hambúrguer */
+  @media (min-width: 768px) {
+    .header-inner {
+      padding: 0 1.5rem;
+      gap: 1rem;
+    }
+
+    .nav {
+      display: block;
+      position: static;
+      margin-left: auto;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 0.25rem;
+      padding: 0;
+    }
+
+    .nav-link {
+      min-height: 44px;
+      padding: 0 0.75rem;
+    }
+
+    .btn-pedir {
+      margin-left: 0.5rem;
+      padding: 0 1.25rem;
+      font-size: 0.9375rem;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-pedir,
+    .menu-bar,
+    .nav-link {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  const toggle = document.querySelector('[data-menu-toggle]');
+
+  function setMenu(aberto) {
+    header.classList.toggle('menu-aberto', aberto);
+    toggle.setAttribute('aria-expanded', String(aberto));
+    toggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+  }
+
+  toggle.addEventListener('click', () => {
+    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // Fecha ao escolher um link
+  header.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // Fecha com Esc e devolve o foco ao botão
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+</script>

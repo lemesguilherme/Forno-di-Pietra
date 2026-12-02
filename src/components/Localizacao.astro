@@ -1,0 +1,292 @@
+---
+const horarios = [
+  { dias: 'Terça a Quinta', horas: '18h – 23h' },
+  { dias: 'Sexta e Sábado', horas: '18h – 23h30' },
+  { dias: 'Domingo', horas: '18h – 22h30' },
+  { dias: 'Segunda', horas: null }, // fechado
+];
+
+// TROCAR: link real do Google Maps (compartilhar > copiar link)
+const linkMapa = 'https://www.google.com/maps/search/?api=1&query=Rua+das+Oliveiras+210+Jardim+Italia+Sao+Paulo';
+---
+
+<section class="localizacao" id="localizacao" aria-labelledby="localizacao-titulo">
+  <div class="localizacao-inner">
+    <div class="info">
+      <header data-reveal>
+        <h2 class="localizacao-titulo" id="localizacao-titulo">Venha nos visitar</h2>
+        <p class="localizacao-apoio">O forno acende às 18h. Chegue cedo nas sextas: a casa enche rápido.</p>
+      </header>
+
+      <div class="contato" data-reveal style="--reveal-delay: 90ms">
+        <!-- TROCAR: endereço real -->
+        <address class="contato-item">
+          <svg class="contato-icone" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span>Rua das Oliveiras, 210<br />Jardim Itália — São Paulo/SP</span>
+        </address>
+
+        <p class="contato-item">
+          <svg class="contato-icone" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <!-- TROCAR: telefone real -->
+          <a class="contato-link" href="tel:+551140028922">(11) 4002-8922</a>
+        </p>
+      </div>
+
+      <div class="horarios" data-reveal style="--reveal-delay: 180ms">
+        <h3 class="horarios-titulo">Horário de funcionamento</h3>
+        <dl class="horarios-lista">
+          {horarios.map((h) => (
+            <div class:list={['horario', { 'horario-fechado': !h.horas }]}>
+              <dt>{h.dias}</dt>
+              <dd>{h.horas ?? <span class="selo-fechado">Fechado</span>}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="localizacao-ctas" data-reveal style="--reveal-delay: 270ms">
+        <a class="btn btn-secundario" href={linkMapa} target="_blank" rel="noopener">Como chegar</a>
+        <!-- TROCAR: número real de WhatsApp -->
+        <a class="btn btn-primario" href="https://wa.me/5599999999999" target="_blank" rel="noopener">
+          Pedir no WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <div class="mapa-coluna" data-reveal style="--reveal-delay: 180ms">
+      <!-- ============================================================
+           TROCAR: incorporar Google Maps real (iframe) aqui.
+           Substituir o <a class="mapa"> inteiro pelo <iframe> do Google Maps
+           (Compartilhar > Incorporar um mapa), mantendo aspect-ratio 4/3,
+           border-radius e loading="lazy".
+           ============================================================ -->
+      <a class="mapa" href={linkMapa} target="_blank" rel="noopener" aria-label="Abrir no Google Maps">
+        <span class="mapa-fundo" aria-hidden="true"></span>
+        <span class="mapa-pino" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor"><path d="M12 22s-7.5-6.6-7.5-12.3a7.5 7.5 0 0 1 15 0C19.5 15.4 12 22 12 22z"/><circle cx="12" cy="9.7" r="2.8" fill="#1A120B"/></svg>
+        </span>
+        <span class="mapa-rotulo">Jardim Itália, São Paulo</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .localizacao {
+    padding: 5rem 1rem;
+    background: var(--cor-fundo);
+  }
+
+  .localizacao-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    gap: 3rem;
+  }
+
+  .localizacao-titulo {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  .localizacao-apoio {
+    margin: 0 0 2rem;
+    color: var(--cor-texto-apoio);
+    font-size: 1.0625rem;
+  }
+
+  /* Endereço e telefone */
+  .contato {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .contato-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin: 0;
+    font-style: normal;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .contato-icone {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: var(--cor-destaque);
+  }
+
+  .contato-link {
+    color: var(--cor-texto);
+    text-decoration: underline;
+    text-decoration-color: rgba(232, 163, 61, 0.5);
+    text-underline-offset: 4px;
+  }
+
+  .contato-link:hover {
+    color: var(--cor-destaque);
+  }
+
+  /* Horários */
+  .horarios {
+    margin-bottom: 2.25rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(232, 163, 61, 0.1);
+    border-radius: 12px;
+    background: var(--cor-fundo-alt);
+  }
+
+  .horarios-titulo {
+    margin: 0 0 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .horarios-lista {
+    margin: 0;
+  }
+
+  .horario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+  }
+
+  .horario + .horario {
+    border-top: 1px solid rgba(110, 92, 70, 0.18);
+  }
+
+  .horario dt {
+    color: var(--cor-texto-apoio);
+  }
+
+  .horario dd {
+    margin: 0;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .selo-fechado {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(214, 72, 43, 0.7);
+    border-radius: 8px;
+    color: var(--cor-texto);
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* Botões */
+  .localizacao-ctas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  /* Mapa placeholder: mapa noturno em CSS */
+  .mapa {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid rgba(232, 163, 61, 0.15);
+    border-radius: 14px;
+    background: #1d140c;
+    box-shadow: 0 16px 40px -24px rgba(232, 163, 61, 0.4);
+    color: var(--cor-creme);
+    text-decoration: none;
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+
+  .mapa-fundo {
+    position: absolute;
+    inset: 0;
+    background:
+      /* brilho quente no centro */
+      radial-gradient(circle at 50% 48%, rgba(232, 163, 61, 0.22), transparent 38%),
+      /* praça (verde só como área grande) */
+      radial-gradient(ellipse 14% 11% at 22% 74%, rgba(107, 142, 78, 0.28), transparent 100%),
+      /* avenidas */
+      linear-gradient(32deg, transparent 49%, rgba(232, 163, 61, 0.2) 49% 50.6%, transparent 50.6%),
+      linear-gradient(-58deg, transparent 61%, rgba(232, 163, 61, 0.13) 61% 62.2%, transparent 62.2%),
+      /* quarteirões */
+      repeating-linear-gradient(0deg, transparent 0 46px, rgba(244, 233, 216, 0.05) 46px 48px),
+      repeating-linear-gradient(90deg, transparent 0 62px, rgba(244, 233, 216, 0.05) 62px 64px),
+      #1d140c;
+    transition: transform 0.6s ease;
+  }
+
+  .mapa-pino {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin-bottom: 2.5rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 163, 61, 0.28), transparent 70%);
+    color: var(--cor-brasa);
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+  }
+
+  .mapa-rotulo {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 1.5rem);
+    transform: translateX(-50%);
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(232, 163, 61, 0.3);
+    border-radius: 8px;
+    background: rgba(26, 18, 11, 0.85);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .mapa:hover {
+    border-color: rgba(232, 163, 61, 0.45);
+    box-shadow: 0 20px 44px -20px rgba(232, 163, 61, 0.55);
+  }
+
+  .mapa:hover .mapa-fundo {
+    transform: scale(1.04);
+  }
+
+  @media (min-width: 480px) {
+    .localizacao-ctas {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .localizacao {
+      padding: 6.5rem 1.5rem;
+    }
+  }
+
+  /* Desktop: info à esquerda, mapa à direita */
+  @media (min-width: 900px) {
+    .localizacao-inner {
+      grid-template-columns: 5fr 6fr;
+      gap: 4rem;
+      align-items: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mapa,
+    .mapa-fundo {
+      transition: none;
+    }
+
+    .mapa:hover .mapa-fundo {
+      transform: none;
+    }
+  }
+</style>

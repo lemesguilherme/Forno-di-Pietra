@@ -1,0 +1,531 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import fotoMargherita from '../../midia-Forno-di-Pietra/pizza-margherita.jpg';
+import fotoMarinara from '../../midia-Forno-di-Pietra/pizza-marinara.jpg';
+import fotoCalabresa from '../../midia-Forno-di-Pietra/pizza-calabresa.jpg';
+import fotoQuattro from '../../midia-Forno-di-Pietra/pizza-quattro-formaggi.jpg';
+import fotoDiavola from '../../midia-Forno-di-Pietra/pizza-diavola.jpg';
+import fotoProsciutto from '../../midia-Forno-di-Pietra/pizza-prosciutto.jpg';
+import fotoBruschetta from '../../midia-Forno-di-Pietra/entrada-bruschetta.jpg';
+import fotoFocaccia from '../../midia-Forno-di-Pietra/entrada-focaccia.jpg';
+import fotoTiramisu from '../../midia-Forno-di-Pietra/sobremesa-tiramisu.jpg';
+import fotoCannoli from '../../midia-Forno-di-Pietra/sobremesa-cannoli.jpg';
+
+// Cardápio fictício. Tags possíveis: 'Mais pedida', 'Picante', 'Vegetariana'.
+// Fotos: pizzas = foto grande no topo (3:2), a estrela do cardápio.
+// Entradas e sobremesas (miniatura: true) = miniatura quadrada à esquerda, card horizontal.
+// Bebidas não têm foto, de propósito.
+type ItemCardapio = {
+  nome: string;
+  preco: number;
+  descricao: string;
+  tag?: string;
+  foto?: ImageMetadata;
+  alt?: string;
+};
+
+type Categoria = {
+  nome: string;
+  miniatura?: boolean;
+  itens: ItemCardapio[];
+};
+
+const categorias: Categoria[] = [
+  {
+    nome: 'Pizzas clássicas',
+    itens: [
+      { nome: 'Margherita', preco: 49, descricao: 'Molho San Marzano, muçarela de búfala, manjericão.', tag: 'Mais pedida',
+        foto: fotoMargherita, alt: 'Pizza margherita com muçarela de búfala, molho de tomate e folhas de manjericão' },
+      { nome: 'Marinara', preco: 42, descricao: 'Tomate, alho, orégano, azeite.', tag: 'Vegetariana',
+        foto: fotoMarinara, alt: 'Pizza marinara com molho de tomate, lâminas de alho, orégano e fio de azeite' },
+      { nome: 'Calabresa Artesanal', preco: 55, descricao: 'Calabresa curada, cebola roxa.',
+        foto: fotoCalabresa, alt: 'Pizza de calabresa artesanal fatiada com anéis de cebola roxa' },
+      { nome: 'Quattro Formaggi', preco: 62, descricao: 'Gorgonzola, parmesão, provolone, muçarela.',
+        foto: fotoQuattro, alt: 'Pizza quattro formaggi com os quatro queijos derretidos e dourados' },
+      { nome: 'Diavola', preco: 59, descricao: 'Pepperoni picante, mel de pimenta.', tag: 'Picante',
+        foto: fotoDiavola, alt: 'Pizza diavola coberta de rodelas de pepperoni picante' },
+      { nome: 'Prosciutto e Rúcula', preco: 68, descricao: 'Presunto cru, rúcula, parmesão em lascas.',
+        foto: fotoProsciutto, alt: 'Pizza com fatias de presunto cru, rúcula fresca e lascas de parmesão' },
+    ],
+  },
+  {
+    nome: 'Entradas',
+    miniatura: true,
+    itens: [
+      { nome: 'Bruschetta al Pomodoro', preco: 28, descricao: 'Pão na brasa, tomate, manjericão, azeite.',
+        foto: fotoBruschetta, alt: 'Fatias de pão tostado na brasa cobertas com tomate picado, manjericão e azeite' },
+      { nome: 'Focaccia di Recco', preco: 32, descricao: 'Focaccia fina recheada com queijo cremoso.',
+        foto: fotoFocaccia, alt: 'Focaccia fina e dourada cortada em pedaços, com queijo cremoso escorrendo' },
+    ],
+  },
+  {
+    nome: 'Sobremesas',
+    miniatura: true,
+    itens: [
+      { nome: 'Tiramisù', preco: 26, descricao: 'Clássico com café e mascarpone.',
+        foto: fotoTiramisu, alt: 'Fatia de tiramisù em camadas de creme de mascarpone, polvilhada com cacau' },
+      { nome: 'Cannoli Siciliano', preco: 24, descricao: 'Massa crocante, ricota doce.',
+        foto: fotoCannoli, alt: 'Dois cannoli sicilianos crocantes recheados com ricota doce e pistache picado' },
+    ],
+  },
+];
+
+const bebidas = [
+  { nome: 'Vinho da casa (taça)', preco: 29 },
+  { nome: 'Chopp artesanal', preco: 18 },
+  { nome: 'Refrigerante italiano', preco: 12 },
+];
+
+const classeTag: Record<string, string> = {
+  'Mais pedida': 'tag-destaque',
+  Picante: 'tag-picante',
+  Vegetariana: 'tag-vegetariana',
+};
+
+const slug = (texto: string) => texto.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, '-');
+---
+
+<section class="cardapio" id="cardapio" aria-labelledby="cardapio-titulo">
+  <div class="cardapio-inner">
+    <header class="cardapio-cabecalho" data-reveal>
+      <h2 class="cardapio-titulo" id="cardapio-titulo">Nosso cardápio</h2>
+      <p class="cardapio-apoio">Poucas receitas, feitas do jeito certo. Tudo sai do forno a lenha em menos de dois minutos.</p>
+    </header>
+
+    {categorias.map((categoria) => (
+      <div class="categoria">
+        <h3 class="categoria-titulo" id={`cat-${slug(categoria.nome)}`} data-reveal>{categoria.nome}</h3>
+        <ul class:list={['grid-itens', { 'grid-curto': categoria.itens.length <= 2, 'grid-mini': categoria.miniatura }]} role="list">
+          {categoria.itens.map((item, i) => (
+            <li data-reveal style={`--reveal-delay: ${(i % 3) * 90}ms`}>
+              {categoria.miniatura ? (
+                <article class="card card-mini">
+                  <div class="card-mini-foto">
+                    <Picture
+                      formats={['avif']}
+                      fallbackFormat="webp"
+                      src={item.foto!}
+                      alt={item.alt!}
+                      widths={[160, 240]}
+                      sizes="(min-width: 640px) 112px, 80px"
+                      loading="lazy"
+                      class="card-mini-img"
+                    />
+                  </div>
+                  <div class="card-mini-texto">
+                    <div class="card-topo">
+                      <h4 class="card-nome">{item.nome}</h4>
+                      <p class="card-preco">R$ {item.preco}</p>
+                    </div>
+                    <p class="card-descricao">{item.descricao}</p>
+                  </div>
+                </article>
+              ) : (
+              <article class:list={['card', { 'card-com-foto': item.foto }]}>
+                {item.tag && <span class={`tag ${classeTag[item.tag]}`}>{item.tag}</span>}
+                {item.foto && (
+                  <div class="card-foto">
+                    <Picture
+                      formats={['avif']}
+                      fallbackFormat="webp"
+                      src={item.foto}
+                      alt={item.alt!}
+                      widths={[400, 600, 800]}
+                      sizes="(min-width: 1024px) 340px, (min-width: 640px) calc(50vw - 4rem), calc(100vw - 5rem)"
+                      loading="lazy"
+                      class="card-foto-img"
+                    />
+                  </div>
+                )}
+                <div class="card-topo">
+                  <h4 class="card-nome">{item.nome}</h4>
+                  <p class="card-preco">R$ {item.preco}</p>
+                </div>
+                <p class="card-descricao">{item.descricao}</p>
+              </article>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+
+    <div class="categoria">
+      <h3 class="categoria-titulo" id="cat-bebidas" data-reveal>Bebidas</h3>
+      <ul class="lista-bebidas" role="list" data-reveal>
+        {bebidas.map((bebida) => (
+          <li class="bebida">
+            <span class="bebida-nome">{bebida.nome}</span>
+            <span class="bebida-linha" aria-hidden="true"></span>
+            <span class="bebida-preco">R$ {bebida.preco}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="cardapio-cta" data-reveal>
+      <p>Escolheu? A gente prepara na hora.</p>
+      <!-- TROCAR: número real de WhatsApp -->
+      <a class="btn btn-primario" href="https://wa.me/5599999999999" target="_blank" rel="noopener">
+        Pedir no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cardapio {
+    padding: 5rem 1rem;
+    background: var(--cor-fundo);
+  }
+
+  .cardapio-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Cabeçalho da seção */
+  .cardapio-cabecalho {
+    max-width: 40rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .cardapio-titulo {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  .cardapio-apoio {
+    margin: 0;
+    color: var(--cor-texto-apoio);
+    font-size: 1.0625rem;
+  }
+
+  /* Categorias */
+  .categoria + .categoria {
+    margin-top: 3.5rem;
+  }
+
+  .categoria-titulo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1.5rem;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    font-weight: 600;
+  }
+
+  /* Filete âmbar que completa a linha do título */
+  .categoria-titulo::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(232, 163, 61, 0.45), transparent);
+  }
+
+  /* Grid de cards */
+  .grid-itens {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem 1rem; /* espaço vertical maior para o selo que fica na borda do card */
+  }
+
+  .grid-itens > li {
+    display: flex;
+  }
+
+  .card {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(232, 163, 61, 0.1);
+    border-radius: 12px;
+    background: var(--cor-fundo-alt);
+    box-shadow: 0 12px 30px -20px rgba(232, 163, 61, 0.3);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(232, 163, 61, 0.35);
+    box-shadow:
+      0 18px 36px -18px rgba(232, 163, 61, 0.45),
+      0 0 0 1px rgba(232, 163, 61, 0.08);
+  }
+
+  /* Foto emoldurada dentro do card (mesma margem do texto), como um prato servido.
+     Proporção fixa 3:2 para as 6: os nomes ficam todos na mesma altura. */
+  .card-foto {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    margin-bottom: 0.6rem;
+    border-radius: 8px;
+    background: var(--cor-bege);
+  }
+
+  /* Classe direto na <img> do <Picture>: ocupa a moldura, nunca o tamanho natural */
+  .card-foto-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+  }
+
+  .card:hover .card-foto-img {
+    transform: scale(1.04);
+  }
+
+  /* O selo fica sobre a borda do card; com foto ele não pode ficar atrás dela */
+  .card-com-foto .tag {
+    z-index: 1;
+  }
+
+  /* Entradas e sobremesas: card horizontal, miniatura quadrada à esquerda.
+     Menor que a foto das pizzas de propósito — pizza é a estrela. */
+  .card-mini {
+    flex-direction: row;
+    align-items: flex-start; /* pelo topo: nomes lado a lado sempre na mesma altura */
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .card-mini-foto {
+    flex-shrink: 0;
+    width: 80px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--cor-bege);
+  }
+
+  /* Classe direto na <img> do <Picture>: ocupa a moldura, nunca o tamanho natural */
+  .card-mini-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 58%; /* o prato fica um pouco abaixo do centro nas fotos */
+    transition: transform 0.6s ease;
+  }
+
+  .card:hover .card-mini-img {
+    transform: scale(1.05);
+  }
+
+  .card-mini-texto {
+    flex: 1;
+    min-width: 0; /* deixa o nome quebrar linha em vez de estourar o card */
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .card-topo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .card-nome {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .card-preco {
+    flex-shrink: 0;
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--cor-destaque);
+    white-space: nowrap;
+  }
+
+  .card-descricao {
+    margin: 0;
+    color: var(--cor-texto-apoio);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  /* Tags — selo preso na borda superior do card, fora do fluxo do texto.
+     Texto sempre creme ou âmbar; verde só como borda. */
+  .tag {
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    transform: translateY(-50%);
+    padding: 0.25rem 0.6rem;
+    background: var(--cor-fundo-alt);
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .tag-destaque {
+    background: var(--cor-tomate);
+    color: var(--cor-creme);
+  }
+
+  .tag-picante {
+    border: 1px solid rgba(232, 163, 61, 0.6);
+    color: var(--cor-destaque);
+  }
+
+  .tag-vegetariana {
+    border: 1px solid var(--cor-manjericao);
+    color: var(--cor-texto);
+  }
+
+  /* Bebidas — lista compacta com linha pontilhada até o preço */
+  .lista-bebidas {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid rgba(232, 163, 61, 0.1);
+    border-radius: 12px;
+    background: var(--cor-fundo-alt);
+  }
+
+  .bebida {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.9rem 0;
+  }
+
+  .bebida + .bebida {
+    border-top: 1px solid rgba(110, 92, 70, 0.18);
+  }
+
+  .bebida-nome {
+    font-weight: 500;
+  }
+
+  .bebida-linha {
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 1px dotted rgba(110, 92, 70, 0.4);
+  }
+
+  .bebida-preco {
+    font-family: var(--fonte-titulo);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--cor-destaque);
+    white-space: nowrap;
+  }
+
+  /* CTA final da seção */
+  .cardapio-cta {
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .cardapio-cta p {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .cardapio-cta .btn {
+    width: 100%;
+    max-width: 22rem;
+  }
+
+  /* Tablet: 2 colunas */
+  @media (min-width: 640px) {
+    .grid-itens {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 640px) {
+    /* Cards horizontais precisam de largura: 1 coluna até 900px */
+    .grid-itens.grid-mini {
+      grid-template-columns: 1fr;
+    }
+
+    .card-mini {
+      gap: 1.25rem;
+      padding: 1.1rem 1.5rem 1.1rem 1.1rem;
+    }
+
+    .card-mini-foto {
+      width: 112px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .cardapio {
+      padding: 6.5rem 1.5rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .grid-itens.grid-mini {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  /* Desktop: 3 colunas; bebidas lado a lado */
+  @media (min-width: 1024px) {
+    .grid-itens {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem 1.25rem;
+    }
+
+    /* Categorias com só 2 itens: 2 colunas, sem vão vazio */
+    .grid-itens.grid-curto {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lista-bebidas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: 2.5rem;
+    }
+
+    .bebida + .bebida {
+      border-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+
+    .card:hover,
+    .card:hover .card-foto-img,
+    .card:hover .card-mini-img {
+      transform: none;
+    }
+
+    .card-foto-img,
+    .card-mini-img {
+      transition: none;
+    }
+  }
+</style>
